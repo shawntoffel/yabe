@@ -35,7 +35,7 @@ namespace Yabe.Application.Handlers.BlobHandlers.ListBlobs
 
             var blobHierarchyPages = _blobServiceClient
                 .GetBlobContainerClient(_options.BlobContainerName)
-                .GetBlobsByHierarchyAsync(prefix: request.Path, delimiter: "/", traits: BlobTraits.Metadata);
+                .GetBlobsByHierarchyAsync(prefix: request.Path, delimiter: "/", traits: BlobTraits.Metadata, states: BlobStates.All, cancellationToken: cancellationToken);
 
             await foreach (var hierarchyItem in blobHierarchyPages)
             {

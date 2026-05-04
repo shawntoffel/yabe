@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /app
 COPY ./**/*.csproj ./
 RUN for file in *.csproj; do mkdir ${file%.*} && mv $file ${file%.*}; done
@@ -7,7 +7,7 @@ RUN dotnet restore $CSPROJ
 COPY . .
 RUN dotnet publish $CSPROJ -c Release -o out
 
-FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine3.20
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine3.23
 RUN apk add --no-cache tzdata icu-libs
 WORKDIR /app
 COPY --from=build /app/out .
